@@ -1,0 +1,85 @@
+#bottom{
+  
+  height: 400px;
+  width: 1350px;
+  margin-left: 30px;
+  margin-top: 40px;
+  
+}
+#bcon{
+    display: flex;
+}
+#bl{
+    height: 400px;
+    width: 45%;
+   
+}
+#bnav{
+    height: 10%;
+    
+    
+   
+    margin-left: 30px;
+    margin-right: 30px;
+}
+#more{
+    margin-left:60%;
+}
+#cardb{
+    
+    display: flex;
+    background: whitesmoke;
+    transition: all ease-in-out 0.8s;
+    border-radius: 20px;
+}
+#cardb:hover{
+    transform: scaleY(1.1) scaleX(1.1);
+}
+#bc{
+
+height: 100px;
+width: 80%;;
+margin-left: 30px;
+margin-top: 30px;
+
+}
+#ima{
+    height: 60px;
+    width: 60px;
+    overflow: hidden;
+    margin: 10px;
+    border-radius: 10px;
+    
+
+}
+#ima img{
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    padding: 10px;
+    
+}#mb{
+    margin-bottom: 80px;
+}
+#cotcar{
+    color: grey;
+    margin-top: 10px;
+    font-size: large;
+    margin-left: 5px;
+}
+#cotcar h4{
+    font-size: small;
+    font-weight: 400;
+}
+#c{
+    
+    margin-left: 200px;
+    margin-top: 20px;
+    font-size: larger;
+    font-weight: 800;
+}
+#prop{
+    
+    width: 50%;
+    margin-top: 5%;
+}

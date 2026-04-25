@@ -1,0 +1,70 @@
+#nen{
+   
+    height: 420px;
+    width: 35%;
+
+    margin-top: -20px;
+     border-bottom-right-radius: 40px ;
+     margin-right:20px;
+     background-color: whitesmoke;
+     
+  
+}
+#content{
+   
+    height: 300px;
+    margin-top: 60px;
+    margin-right: 30px;
+}
+#cardsb{
+    
+   height: 50px;
+   margin: 30px 30px;
+   display: flex;
+   
+   padding-top: 5px;
+   transition: all ease-in 0.5s;
+   
+}
+#cardsb:hover{
+transform: scaleY(1.1) scaleX(1.1);
+cursor: pointer;
+
+
+}
+#imca{
+overflow: hidden;
+ width: 10%;
+    height: 100%;
+    margin-left: 30px;
+   
+    padding: 3px;
+    border-radius: 10px;
+    background: linear-gradient(to right, #f0d1bb, #8f919d);
+
+}
+#cardsb img{
+   height: 100%;
+   width: 100%;
+    object-fit: cover;
+    padding: 2px;
+    border-radius: 100%;
+    border: none;
+
+   
+} #contcar{
+    margin-left: 20px;
+
+    width:150px
+}
+#sc{
+   margin-left: 80px; 
+}
+#contcar h2{
+   font-size: large;
+   font-weight: 600;
+}
+#contcar h4{
+    font-size: small;
+    font-weight: 300;
+}

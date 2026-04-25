@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+#newn{
+   
+    height: 420px;
+    width: 35%;
+    margin-left: 20px;
+    margin-top: -20px;
+    background: whitesmoke;
+     border-bottom-left-radius: 40px;
+  
+}
+#tl{
+    padding-left: 30px;
+    padding-top: 30px;
+    color:grey;
+}
+
+#tlb {
+    padding-top:80px;
+    font-size: 40px;
+    font-weight: bolder;
+    padding-left: 25px;
+
+}
+#tlb h3{
+    font-size: medium;
+    font-weight: 400;
+    color: grey;
+}
+#btl{
+    padding-top: 60px;
+    padding-left: 20px;
+    display: flex;
+    gap: 30px;
+   
+}
+#btb{
+    
+    margin-top: -10px;
+    
+}
+#btb h1{
+    font-size: larger;
+    font-weight: 800;
+   
+}
+#btb h3{
+    font-size: medium;
+    font-weight: 400;
+    padding-left: 10px;
+}
+.newfile{
+    margin-right: -14px;
+}
+#ll{
+    display: flex;
+    gap: 100px;
+    padding-left: 20px;
+    padding-top: 30px;
+}
