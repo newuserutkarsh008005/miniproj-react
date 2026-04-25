@@ -1,6 +1,6 @@
 import Bottom from "./bottom/Bottom"
 import Middle from "./middle/Middle"
-import Top from "./top/top"
+import Top from "./top/Top"
 
 
 const First = () => {
