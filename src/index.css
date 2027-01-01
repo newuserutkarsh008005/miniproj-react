@@ -3,6 +3,44 @@
 body{
     background: rgb(235, 240, 254);
 }
+
+@keyframes reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes risingSunScroll {
+  0% {
+    transform: translateY(60%) scale(0.8);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(20%) scale(1.1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-20%) scale(1.3);
+    opacity: 0.8;
+  }
+}
+
+.animate-reveal {
+  animation: reveal 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-reveal-slow {
+  animation: reveal 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-rising-sun {
+  animation: risingSunScroll 10s ease-in-out infinite alternate;
+}
 .security-section {
   padding: 20px;
   background: #f5f7fb;
