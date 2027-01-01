@@ -1,0 +1,121 @@
+name: SE Platform add packages
+
+# Works out package.json and package-lock.json for packages a person approved.
+# It never runs project code or package install scripts, and it cannot write to the repository.
+on:
+  workflow_dispatch:
+    inputs:
+      task_id:
+        description: Task ID
+        required: true
+        type: string
+      commit_sha:
+        description: Exact commit to start from
+        required: true
+        type: string
+      request_id:
+        description: Package request ID
+        required: true
+        type: string
+      packages:
+        description: Approved packages as name@version, separated by spaces
+        required: true
+        type: string
+
+run-name: SE Platform packages ${{ inputs.task_id }} ${{ inputs.request_id }}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: se-platform-packages-${{ inputs.task_id }}
+  cancel-in-progress: false
+
+jobs:
+  packages:
+    name: Prepare package files
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check out the exact commit
+        uses: actions/checkout@1af3b93b6815bc44a9784bd300feb67ff0d1eeb3
+        with:
+          ref: ${{ inputs.commit_sha }}
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Validate the request
+        env:
+          TASK_ID: ${{ inputs.task_id }}
+          EXPECTED_SHA: ${{ inputs.commit_sha }}
+          REQUEST_ID: ${{ inputs.request_id }}
+          PACKAGES: ${{ inputs.packages }}
+        run: |
+          set -euo pipefail
+          [[ "$TASK_ID" =~ ^[a-z0-9]{20,32}$ ]]
+          [[ "$EXPECTED_SHA" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$REQUEST_ID" =~ ^[a-f0-9]{32}$ ]]
+          [[ ${#PACKAGES} -le 2000 ]]
+          [[ "$PACKAGES" =~ ^[a-zA-Z0-9@/._+\ -]+$ ]]
+          [[ "$(git rev-parse HEAD)" == "$EXPECTED_SHA" ]]
+          for file in package.json package-lock.json; do
+            [[ -f "$file" && ! -L "$file" ]]
+          done
+
+      - name: Work out the package files
+        env:
+          PACKAGES: ${{ inputs.packages }}
+        run: |
+          set -euo pipefail
+          # A separate folder keeps the repository's own npm settings out of this.
+          work="$RUNNER_TEMP/packages"
+          mkdir -p "$work"
+          # npm refuses the same file for both settings, so give it two empty ones.
+          : > "$RUNNER_TEMP/npm-user.cfg"
+          : > "$RUNNER_TEMP/npm-global.cfg"
+          cp package.json package-lock.json "$work/"
+          cd "$work"
+          read -r -a requested <<< "$PACKAGES"
+          regular=()
+          types=()
+          for item in "${requested[@]}"; do
+            [[ "$item" =~ ^(@[a-z0-9][a-z0-9._-]*/)?[a-z0-9][a-z0-9._-]*@[0-9]+\.[0-9]+\.[0-9]+([-+][0-9A-Za-z.+-]+)?$ ]]
+            if [[ "$item" == @types/* ]]; then types+=("$item"); else regular+=("$item"); fi
+          done
+          options=(--package-lock-only --ignore-scripts --no-audit --no-fund --save-exact
+            --registry=https://registry.npmjs.org/
+            --userconfig="$RUNNER_TEMP/npm-user.cfg" --globalconfig="$RUNNER_TEMP/npm-global.cfg")
+          if (( ${#regular[@]} )); then npm install "${options[@]}" --save-prod -- "${regular[@]}"; fi
+          if (( ${#types[@]} )); then npm install "${options[@]}" --save-dev -- "${types[@]}"; fi
+
+      - name: Write the result
+        env:
+          TASK_ID: ${{ inputs.task_id }}
+          COMMIT_SHA: ${{ inputs.commit_sha }}
+          REQUEST_ID: ${{ inputs.request_id }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          node -e '
+            const fs = require("node:fs");
+            const text = (name, limit) => {
+              const value = fs.readFileSync("packages/" + name, "utf8");
+              if (Buffer.byteLength(value) > limit) throw new Error(name + " is too large");
+              return value;
+            };
+            fs.writeFileSync("se-platform-packages.json", JSON.stringify({
+              schemaVersion: 1, taskId: process.env.TASK_ID, commitSha: process.env.COMMIT_SHA,
+              requestId: process.env.REQUEST_ID, runId: process.env.RUN_ID,
+              packageJson: text("package.json", 200000), packageLock: text("package-lock.json", 2000000),
+            }));
+          '
+
+      - name: Upload the result
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: se-platform-packages-${{ inputs.request_id }}
+          path: ${{ runner.temp }}/se-platform-packages.json
+          retention-days: 1
+          if-no-files-found: error
+          include-hidden-files: false
