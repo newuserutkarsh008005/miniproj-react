@@ -5,53 +5,73 @@ const App = () => {
   const [isDark, setIsDark] = useState(false)
 
   return (
-    <div className={`min-h-screen transition-colors duration-500 ${isDark ? 'bg-slate-900 text-white' : 'bg-[#ebf0fe] text-slate-900'}`}>
-      {/* Sticky Header with Logo and Theme Toggle */}
-      <header className="sticky top-0 z-50 flex items-center justify-between px-6 py-4 backdrop-blur-md bg-white/30 dark:bg-slate-900/30 border-b border-gray-200/20">
-        <div className="flex items-center gap-2">
-          <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-amber-500 to-orange-400 flex items-center justify-center text-white font-bold shadow-lg shadow-orange-500/30 ring-2 ring-amber-300">
-            ☀️
-          </div>
-          <span className="font-bold text-xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-orange-500 to-amber-600 dark:from-amber-300 dark:to-orange-400">
-            RisingSun
+    <div className={`min-h-[400vh] transition-colors duration-700 ${isDark ? 'bg-slate-950 text-slate-100' : 'bg-slate-900 text-slate-100'}`}>
+      {/* Sticky Premium Header */}
+      <header className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-6 backdrop-blur-xl bg-slate-950/40 border-b border-amber-500/10">
+        <div className="flex items-center gap-3">
+          <div className="w-3 h-3 rounded-full bg-amber-400 shadow-[0_0_12px_rgba(251,191,36,0.8)] animate-pulse" />
+          <span className="font-light text-lg tracking-[0.3em] uppercase bg-clip-text text-transparent bg-gradient-to-r from-amber-200 via-yellow-100 to-amber-400">
+            AURA
           </span>
         </div>
         <button
           onClick={() => setIsDark(!isDark)}
-          className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-gray-300 dark:border-gray-700 bg-white/70 dark:bg-slate-800/70 shadow-sm hover:shadow transition-all text-sm font-medium"
+          className="px-4 py-1.5 rounded-full border border-amber-500/20 bg-slate-900/60 backdrop-blur-md hover:border-amber-500/50 transition-all text-xs tracking-widest uppercase text-amber-200/80"
           aria-label="Toggle Theme"
         >
-          {isDark ? '☀️ Light' : '🌙 Dark'}
+          {isDark ? 'Light Mode' : 'Dark Mode'}
         </button>
       </header>
 
-      {/* Landing Page Content with Revealing & Rising Sun Scroll Effect */}
-      <main className="relative overflow-hidden">
-        {/* Fixed Rising Sun Background Effect on Scroll */}
-        <div className="fixed inset-0 pointer-events-none flex items-center justify-center z-0 opacity-40">
-          <div className="w-[300px] h-[300px] sm:w-[500px] sm:h-[500px] rounded-full bg-gradient-to-t from-orange-500 via-amber-400 to-yellow-200 blur-3xl animate-rising-sun transform translate-y-1/2" />
+      {/* Sticky Viewport Container for Interactive Walking Character on Scroll */}
+      <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col items-center justify-between py-16">
+        {/* Subtle Ambient Glowing Background */}
+        <div className="absolute inset-0 pointer-events-none flex items-center justify-center opacity-30">
+          <div className="w-[600px] h-[600px] rounded-full bg-gradient-to-tr from-amber-500/20 via-orange-500/10 to-transparent blur-[120px]" />
         </div>
 
-        {/* Hero Revealing Section */}
-        <section className="relative z-10 min-h-[80vh] flex flex-col items-center justify-center text-center px-4 animate-reveal">
-          <h1 className="text-5xl sm:text-7xl font-extrabold tracking-tight mb-6 bg-clip-text text-transparent bg-gradient-to-r from-orange-600 via-amber-500 to-yellow-500 dark:from-amber-200 dark:via-orange-400 dark:to-yellow-300 drop-shadow-sm">
-            Experience the Sunrise
-          </h1>
-          <p className="max-w-xl text-lg sm:text-xl text-gray-600 dark:text-gray-300 mb-8 font-light">
-            A modern revealing landing experience powered by theme switching and dynamic scroll effects.
+        {/* Top Minimalist Header Tagline */}
+        <div className="relative z-10 text-center mt-12 opacity-80">
+          <p className="text-xs tracking-[0.4em] uppercase text-amber-400/90 font-light">
+            Journey Through Simplicity
           </p>
-          <div className="flex gap-4">
-            <button className="px-6 py-3 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 text-white font-semibold shadow-lg shadow-orange-500/30 hover:scale-105 transition-transform">
-              Get Started
-            </button>
-          </div>
-        </section>
-
-        {/* Content Section */}
-        <div className="relative z-10 max-w-6xl mx-auto px-4 py-12 animate-reveal-slow">
-          <First />
         </div>
-      </main>
+
+        {/* Walking Figure Container */}
+        <div className="relative z-10 flex flex-col items-center justify-center my-auto">
+          <div className="relative w-24 h-44 flex flex-col items-center">
+            {/* Head */}
+            <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-amber-200 to-yellow-400 shadow-[0_0_15px_rgba(251,191,36,0.5)] mb-1 animate-bounce" style={{ animationDuration: '0.8s' }} />
+            
+            {/* Torso & Arms */}
+            <div className="relative w-8 h-16 bg-gradient-to-b from-amber-100 to-amber-300/80 rounded-md shadow-sm">
+              {/* Left Arm */}
+              <div className="absolute top-1 -left-2 w-2 h-12 bg-amber-200 rounded-full origin-top animate-[spin_1.6s_ease-in-out_infinite_alternate]" />
+              {/* Right Arm */}
+              <div className="absolute top-1 -right-2 w-2 h-12 bg-amber-200 rounded-full origin-top animate-[spin_1.6s_ease-in-out_infinite_alternate-reverse]" />
+            </div>
+
+            {/* Legs with Walking Animation */}
+            <div className="relative w-8 h-16 flex justify-around">
+              {/* Left Leg */}
+              <div className="w-2.5 h-16 bg-gradient-to-b from-amber-300 to-amber-500 rounded-full origin-top animate-[spin_0.8s_ease-in-out_infinite_alternate]" />
+              {/* Right Leg */}
+              <div className="w-2.5 h-16 bg-gradient-to-b from-amber-300 to-amber-500 rounded-full origin-top animate-[spin_0.8s_ease-in-out_infinite_alternate-reverse]" />
+            </div>
+
+            {/* Ground Shadow */}
+            <div className="w-16 h-2 bg-amber-500/20 rounded-full blur-sm mt-1 animate-pulse" />
+          </div>
+        </div>
+
+        {/* Scroll Indicator Prompt */}
+        <div className="relative z-10 text-center mb-6 flex flex-col items-center gap-2">
+          <span className="text-[10px] tracking-[0.5em] uppercase text-slate-400 font-light">
+            Scroll To Walk
+          </span>
+          <div className="w-px h-8 bg-gradient-to-b from-amber-400 to-transparent animate-pulse" />
+        </div>
+      </div>
     </div>
   )
 }
