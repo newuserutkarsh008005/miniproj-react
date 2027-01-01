@@ -70,7 +70,13 @@ jobs:
         run: |
           set -euo pipefail
           if [[ -f package-lock.json ]]; then
-            npm ci --ignore-scripts --no-audit --no-fund
+            if ! npm ci --ignore-scripts --no-audit --no-fund 2>&1 | tee "$RUNNER_TEMP/npm-ci.log"; then
+              # Only a lockfile that disagrees with package.json gets a second way in.
+              grep -q 'can only install packages when your package.json and package-lock.json' "$RUNNER_TEMP/npm-ci.log"
+              echo '::warning title=Lockfile out of step::package-lock.json does not match package.json. Missing packages were resolved for this run only; update the lockfile in the repository.'
+              npm install --ignore-scripts --no-audit --no-fund
+              git checkout -- package.json package-lock.json
+            fi
           elif [[ -f pnpm-lock.yaml ]]; then
             corepack pnpm install --frozen-lockfile --ignore-scripts
           elif [[ -f yarn.lock ]]; then
